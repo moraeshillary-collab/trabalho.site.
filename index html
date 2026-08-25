@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recomendador de Livros Brasileiros - Acessível</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  </head>
+<body class="min-h-screen flex flex-col">
+
+  <a href="#conteudo-principal" class="skip-link text-lg rounded-md">Pular para o conteúdo principal</a>
+
+  <!-- BARRA SUPERIOR DE ACESSIBILIDADE -->
+  <header class="bg-[var(--bg-secondary)] border-b-4 border-[var(--border-color)] sticky top-0 z-50 p-4 shadow-xl">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Título do Header -->
+      <div class="flex items-center gap-3">
+        <span class="text-3xl" aria-hidden="true">📚</span>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">
+          Livros do Brasil <span class="text-[var(--accent-cyan)] font-normal text-xl block sm:inline">Acessível</span>
+        </h1>
+      </div>
+
+      <!-- PAINEL DE CONTROLES DE VISÃO -->
+      <div class="flex flex-wrap items-center gap-2" role="region" aria-label="Ferramentas de Acessibilidade de Visão">
+        <span class="sr-only">Ajustes de Acessibilidade:</span>
+
+        <!-- Aumentar Fonte -->
+        <button onclick="changeFontSize(0.1)" class="btn-accessible bg-[var(--bg-card)] text-[var(--text-main)] border-2 border-[var(--border-color)] px-3 py-2 rounded-lg flex items-center gap-1" title="Aumentar tamanho do texto" aria-label="Aumentar tamanho do texto">
+          <span class="text-xl font-bold">A+</span>
+        </button>
+
+        <!-- Diminuir Fonte -->
+        <button onclick="changeFontSize(-0.1)" class="btn-accessible bg-[var(--bg-card)] text-[var(--text-main)] border-2 border-[var(--border-color)] px-3 py-2 rounded-lg flex items-center gap-1" title="Diminuir tamanho do texto" aria-label="Diminuir tamanho do texto">
+          <span class="text-base font-bold">A-</span>
+        </button>
+
+        <!-- Alternar Espaçamento -->
+        <button onclick="toggleSpacing()" class="btn-accessible bg-[var(--bg-card)] text-[var(--text-main)] border-2 border-[var(--border-color)] px-3 py-2 rounded-lg flex items-center gap-1" title="Aumentar espaçamento entre letras" aria-label="Alternar espaçamento de texto">
+          <span class="text-lg font-bold">A B C</span>
+        </button>
+
+        <!-- Mudar Tema de Contraste -->
+        <button onclick="cycleTheme()" class="btn-accessible bg-[var(--accent-yellow)] text-black border-2 border-black px-4 py-2 rounded-lg flex items-center gap-2 font-bold" title="Mudar cores de contraste" aria-label="Mudar contraste de cores do site">
+          <span aria-hidden="true">🌓</span>
+          <span>Contraste</span>
+        </button>
+
+        <!-- Parar Voz Global -->
+        <button onclick="stopSpeech()" id="btn-stop-audio" class="btn-accessible bg-red-600 text-white border-2 border-white px-3 py-2 rounded-lg hidden flex items-center gap-1" title="Parar leitura de voz" aria-label="Parar leitura de áudio atual">
+          <span aria-hidden="true">⏹️</span> Parar Voz
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="flex-grow max-w-6xl w-full mx-auto p-4 sm:p-6 md:p-8 space-y-12">
+
+    <!-- INTRODUÇÃO -->
+    <section class="bg-[var(--bg-secondary)] border-4 border-[var(--border-color)] p-6 sm:p-8 rounded-2xl shadow-2xl space-y-4" aria-labelledby="sec-intro-title">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <h2 id="sec-intro-title" class="text-3xl sm:text-4xl font-bold text-[var(--accent-cyan)]">
+          Boas-vindas à Literatura Brasileira!
+        </h2>
+        <button onclick="speakText('sec-intro-text')" class="btn-accessible bg-[var(--accent-cyan)] text-black font-bold px-4 py-3 rounded-xl flex items-center gap-2 border-2 border-white text-lg">
+          <span aria-hidden="true">🔊</span> Ouvir Introdução
+        </button>
+      </div>
+
+      <div id="sec-intro-text" class="space-y-3 text-xl leading-relaxed">
+        <p>
+          Este site foi desenvolvido especialmente para proporcionar uma leitura confortável e acessível para pessoas com <strong>baixa visão</strong>.
+        </p>
+        <p>
+          Aqui você encontrará a recomendação de <strong>5 grandes obras da literatura brasileira</strong>, todas apresentadas em alto contraste e com opção de áudio. Além disso, temos um <strong>Mini Quiz</strong> rápido para te ajudar a descobrir qual livro combina perfeitamente com você!
+        </p>
+      </div>
+
+      <!-- Botoes de Navegação Rápida -->
+      <div class="pt-4 flex flex-wrap gap-4">
+        <a href="#livros-recomendados" class="btn-accessible bg-[var(--accent-yellow)] text-black border-2 border-black px-6 py-3 rounded-xl font-bold text-xl inline-flex items-center gap-2">
+          <span>📖 Ver os 5 Livros</span>
+        </a>
+        <a href="#quiz-section" class="btn-accessible bg-[var(--bg-card)] text-[var(--text-main)] border-2 border-[var(--border-color)] px-6 py-3 rounded-xl font-bold text-xl inline-flex items-center gap-2">
+          <span>🎯 Fazer o Mini Quiz</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DOS 5 LIVROS RECOMENDADOS -->
+    <section id="livros-recomendados" class="space-y-8" aria-labelledby="livros-titulo">
+      <div class="border-b-4 border-[var(--border-color)] pb-4 flex items-center justify-between">
+        <h2 id="livros-titulo" class="text-3xl sm:text-4xl font-bold text-[var(--accent-cyan)]">
+          📚 Os 5 Livros Recomendados
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8">
+
+        <!-- LIVRO 1: Dom Casmurro -->
+        <article class="bg-[var(--bg-secondary)] border-4 border-[var(--border-color)] rounded-2xl p-6 sm:p-8 space-y-4 shadow-xl relative" aria-labelledby="livro-1-titulo">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <span class="inline-block bg-[var(--accent-yellow)] text-black font-extrabold px-3 py-1 rounded-md text-base mb-2">
+                Livro 1 de 5
+              </span>
+              <h3 id="livro-1-titulo" class="text-3xl font-bold text-white">
+                Dom Casmurro
+              </h3>
+              <p class="text-xl text-[var(--accent-cyan)] font-semibold">Autor: Machado de Assis</p>
+            </div>
+            <button onclick="speakText('livro-1-conteudo')" class="btn-accessible bg-[var(--accent-cyan)] text-black font-bold px-4 py-3 rounded-xl flex items-center gap-2 border-2 border-white text-lg">
+              <span aria-hidden="true">🔊</span> Ouvir Sinopse
+            </button>
+          </div>
+
+          <div id="livro-1-conteudo" class="space-y-3 text-lg leading-relaxed bg-[var(--bg-card)] p-5 rounded-xl border-2 border-[var(--border-color)]">
+            <p><strong>Gênero:</strong> Romance, Mistério Psicológico e Drama.</p>
+            <p><strong>Sobre a História:</strong> Bento Santiago (o Bentinho) narra sua própria vida e sua intensa paixão de infância por Capitu. Na idade adulta, consumido pelo ciúme, ele passa a suspeitar que seu grande amigo Ezequiel seja, na verdade, pai do filho de Capitu.</p>
+            <p><strong>Por que ler?</strong> É um dos romances mais fascinantes da nossa literatura. O leitor se torna o juiz de uma das maiores dúvidas do mundo literário: Capitu traiu ou não Bentinho?</p>
+          </div>
+        </article>
+
+        <!-- LIVRO 2: Capitães da Areia -->
+        <article class="bg-[var(--bg-secondary)] border-4 border-[var(--border-color)] rounded-2xl p-6 sm:p-8 space-y-4 shadow-xl relative" aria-labelledby="livro-2-titulo">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <span class="inline-block bg-[var(--accent-yellow)] text-black font-extrabold px-3 py-1 rounded-md text-base mb-2">
+                Livro 2 de 5
+              </span>
+              <h3 id="livro-2-titulo" class="text-3xl font-bold text-white">
+                Capitães da Areia
+              </h3>
+              <p class="text-xl text-[var(--accent-cyan)] font-semibold">Autor: Jorge Amado</p>
+            </div>
+            <button onclick="speakText('livro-2-conteudo')" class="btn-accessible bg-[var(--accent-cyan)] text-black font-bold px-4 py-3 rounded-xl flex items-center gap-2 border-2 border-white text-lg">
+              <span aria-hidden="true">🔊</span> Ouvir Sinopse
+            </button>
+          </div>
+
+          <div id="livro-2-conteudo" class="space-y-3 text-lg leading-relaxed bg-[var(--bg-card)] p-5 rounded-xl border-2 border-[var(--border-color)]">
+            <p><strong>Gênero:</strong> Aventura, Crítica Social e Romance Juventude.</p>
+            <p><strong>Sobre a História:</strong> Acompanha um grupo de meninos de rua que vivem em um trapiche abandonado nas praias de Salvador, na Bahia. Liderados pelo jovem Pedro Bala, eles vivem grandes aventuras e enfrentam os desafios da liberdade e da sobrevivência.</p>
+            <p><strong>Por que ler?</strong> Um livro emocionante que fala sobre amizade, união, sonhos e a busca por liberdade e justiça social.</p>
+          </div>
+        </article>
+
+        <!-- LIVRO 3: A Hora da Estrela -->
+        <article class="bg-[var(--bg-secondary)] border-4 border-[var(--border-color)] rounded-2xl p-6 sm:p-8 space-y-4 shadow-xl relative" aria-labelledby="livro-3-titulo">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <span class="inline-block bg-[var(--accent-yellow)] text-black font-extrabold px-3 py-1 rounded-md text-base mb-2">
+                Livro 3 de 5
+              </span>
+              <h3 id="livro-3-titulo" class="text-3xl font-bold text-white">
+                A Hora da Estrela
+              </h3>
+              <p class="text-xl text-[var(--accent-cyan)] font-semibold">Autora: Clarice Lispector</p>
+            </div>
+            <button onclick="speakText('livro-3-conteudo')" class="btn-accessible bg-[var(--accent-cyan)] text-black font-bold px-4 py-3 rounded-xl flex items-center gap-2 border-2 border-white text-lg">
+              <span aria-hidden="true">🔊</span> Ouvir Sinopse
+            </button>
+          </div>
+
+          <div id="livro-3-conteudo" class="space-y-3 text-lg leading-relaxed bg-[var(--bg-card)] p-5 rounded-xl border-2 border-[var(--border-color)]">
+            <p><strong>Gênero:</strong> Ficção Profunda, Reflexão e Drama Existencial.</p>
+            <p><strong>Sobre a História:</strong> Narra a vida de Macabéa, uma datilógrafa nordestina simples, tímida e inocente que mora no Rio de Janeiro. Ela vive uma vida modesta, mas encontra beleza nas pequenas coisas e no sonho de ter um futuro melhor.</p>
+            <p><strong>Por que ler?</strong> É uma obra tocante e poética que nos faz refletir sobre a empatia, a dignidade humana e o valor das pessoas que costumam ser invisíveis na sociedade.</p>
+          </div>
+        </article>
+
+        <!-- LIVRO 4: Vidas Secas -->
+        <article class="bg-[var(--bg-secondary)] border-4 border-[var(--border-color)] rounded-2xl p-6 sm:p-8 space-y-4 shadow-xl relative" aria-labelledby="livro-4-titulo">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <span class="inline-block bg-[var(--accent-yellow)] text-black font-extrabold px-3 py-1 rounded-md text-base mb-2">
+                Livro 4 de 5
+              </span>
+              <h3 id="livro-4-titulo" class="text-3xl font-bold text-white">
+                Vidas Secas
+              </h3>
+              <p class="text-xl text-[var(--accent-cyan)] font-semibold">Autor: Graciliano Ramos</p>
+            </div>
+            <button onclick="speakText('livro-4-conteudo')" class="btn-accessible bg-[var(--accent-cyan)] text-black font-bold px-4 py-3 rounded-xl flex items-center gap-2 border-2 border-white text-lg">
+              <span aria-hidden="true">🔊</span> Ouvir Sinopse
+            </button>
+          </div>
+
+          <div id="livro-4-conteudo" class="space-y-3 text-lg leading-relaxed bg-[var(--bg-card)] p-5 rounded-xl border-2 border-[var(--border-color)]">
+            <p><strong>Gênero:</strong> Drama, Regionalismo e Superação.</p>
+            <p><strong>Sobre a História:</strong> Acompanha a jornada da família de Fabiano, Sinhá Vitória, seus dois filhos e a inesquecível cadela Baleia, enquanto atravessam o sertão nordestino fugindo da seca em busca de trabalho e de uma vida melhor.</p>
+            <p><strong>Por que ler?</strong> Uma história clássica sobre a força de vontade, a resiliência humana e o amor familiar diante das maiores dificuldades da natureza.</p>
+          </div>
+        </article>
+
+        <!-- LIVRO 5: O Auto da Compadecida -->
+        <article class="bg-[var(--bg-secondary)] border-4 border-[var(--border-color)] rounded-2xl p-6 sm:p-8 space-y-4 shadow-xl relative" aria-labelledby="livro-5-titulo">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+              <span class="inline-block bg-[var(--accent-yellow)] text-black font-extrabold px-3 py-1 rounded-md text-base mb-2">
+                Livro 5 de 5
+              </span>
+              <h3 id="livro-5-titulo" class="text-3xl font-bold text-white">
+                O Auto da Compadecida
+              </h3>
+              <p class="text-xl text-[var(--accent-cyan)] font-semibold">Autor: Ariano Suassuna</p>
+            </div>
+            <button onclick="speakText('livro-5-conteudo')" class="btn-accessible bg-[var(--accent-cyan)] text-black font-bold px-4 py-3 rounded-xl flex items-center gap-2 border-2 border-white text-lg">
+              <span aria-hidden="true">🔊</span> Ouvir Sinopse
+            </button>
+          </div>
+
+          <div id="livro-5-conteudo" class="space-y-3 text-lg leading-relaxed bg-[var(--bg-card)] p-5 rounded-xl border-2 border-[var(--border-color)]">
+            <p><strong>Gênero:</strong> Comédia, Aventura e Cultura Nordestina.</p>
+            <p><strong>Sobre a História:</strong> As divertidas e astutas aventuras de João Grilo e Chicó no sertão da Paraíba. João Grilo usa toda a sua esperteza para escapar de enrascadas com os poderosos da cidade e até no julgamento final do céu!</p>
+            <p><strong>Por que ler?</strong> É extremamente divertido, leve e cheio de humor inteligente. Ideal para quem quer dar boas risadas com a criatividade do povo brasileiro.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO DO MINI QUIZ -->
+    <section id="quiz-section" class="bg-[var(--bg-secondary)] border-4 border-[var(--accent-yellow)] rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl" aria-labelledby="quiz-titulo">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b-2 border-[var(--border-color)] pb-4">
+        <div>
+          <span class="text-2xl" aria-hidden="true">🎯</span>
+          <h2 id="quiz-titulo" class="text-3xl sm:text-4xl font-bold text-[var(--accent-yellow)] inline">
+            Mini Quiz: Qual livro é a sua cara?
+          </h2>
+          <p class="text-lg text-[var(--text-muted)] mt-1">Responda 3 perguntas simples para descobrir qual das 5 obras combina mais com você.</p>
+        </div>
+        <button onclick="speakText('quiz-intro-text')" class="btn-accessible bg-[var(--accent-cyan)] text-black font-bold px-4 py-3 rounded-xl flex items-center gap-2 border-2 border-white text-lg">
+          <span aria-hidden="true">🔊</span> Ouvir Instrução
+        </button>
+      </div>
+
+      <p id="quiz-intro-text" class="sr-only">Mini Quiz. Responda às três perguntas marcando a opção que mais gosta e clique no botão Ver Resultado.</p>
+
+      <form id="quiz-form" onsubmit="calculateQuiz(event)" class="space-y-8">
+        
+        <!-- PERGUNTA 1 -->
+        <fieldset class="bg-[var(--bg-card)] p-5 sm:p-6 rounded-xl border-2 border-[var(--border-color)] space-y-4">
+          <legend class="text-2xl font-bold text-white px-2 py-1 bg-[var(--bg-secondary)] rounded-md border border-[var(--border-color)]">
+            1. O que você mais busca em uma boa leitura?
+          </legend>
+          <div class="space-y-3">
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q1" value="misterio" required class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Mistérios, segredos e reviravoltas psicológicas.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q1" value="aventura" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Aventura, união de amigos e espírito jovem.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q1" value="reflexao" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Reflexão profunda, sentimentos e poesia.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q1" value="superacao" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Histórias fortes de superação e força da família.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q1" value="humor" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Muita risada, esperteza e momentos divertidos.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- PERGUNTA 2 -->
+        <fieldset class="bg-[var(--bg-card)] p-5 sm:p-6 rounded-xl border-2 border-[var(--border-color)] space-y-4">
+          <legend class="text-2xl font-bold text-white px-2 py-1 bg-[var(--bg-secondary)] rounded-md border border-[var(--border-color)]">
+            2. Qual tipo de cenário desperta mais a sua imaginação?
+          </legend>
+          <div class="space-y-3">
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q2" value="misterio" required class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Uma mansão antiga cheia de memórias e desconfianças.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q2" value="aventura" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>As ruas e praias ensolaradas de uma cidade litorânea.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q2" value="reflexao" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>A rotina da cidade grande vista pelos olhos de quem sonha.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q2" value="superacao" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Grandes paisagens naturais e estradas do interior.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q2" value="humor" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Um vilarejo animado e cheio de personagens figuras.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- PERGUNTA 3 -->
+        <fieldset class="bg-[var(--bg-card)] p-5 sm:p-6 rounded-xl border-2 border-[var(--border-color)] space-y-4">
+          <legend class="text-2xl font-bold text-white px-2 py-1 bg-[var(--bg-secondary)] rounded-md border border-[var(--border-color)]">
+            3. Como você prefere o ritmo da história?
+          </legend>
+          <div class="space-y-3">
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q3" value="misterio" required class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Psicológico, onde cada frase esconde uma pista.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q3" value="aventura" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Movimentado, com companheirismo e ação constante.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q3" value="reflexao" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Sensível e poético, focado nos pensamentos dos personagens.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q3" value="superacao" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Realista, direto ao ponto e muito emocionante.</span>
+            </label>
+            <label class="flex items-center gap-4 p-4 rounded-lg border-2 border-[var(--border-color)] bg-[var(--bg-secondary)] hover:border-[var(--accent-yellow)] cursor-pointer text-xl">
+              <input type="radio" name="q3" value="humor" class="w-7 h-7 text-sky-500 focus:ring-4 focus:ring-yellow-400">
+              <span>Rápido, engraçado e cheio de confusões engraçadas.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- BOTÃO DE SUBMETER QUIZ -->
+        <button type="submit" class="btn-accessible w-full bg-[var(--accent-yellow)] text-black border-4 border-black text-2xl font-black py-4 rounded-xl shadow-2xl hover:bg-yellow-300">
+          ✨ Descobrir Meu Livro Ideal
+        </button>
+      </form>
+
+      <!-- RESULTADO DO QUIZ -->
+      <div id="quiz-result" class="hidden bg-black text-white p-6 sm:p-8 rounded-2xl border-4 border-[var(--accent-yellow)] space-y-4" aria-live="polite">
+        <h3 id="result-title" class="text-3xl font-extrabold text-[var(--accent-yellow)]">
+          🎉 Seu Resultado!
+        </h3>
+        <p id="result-text" class="text-2xl font-bold leading-relaxed">
+          <!-- Resultado inserido dinamicamente por JavaScript -->
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <button onclick="speakText('result-text')" class="btn-accessible bg-[var(--accent-cyan)] text-black font-bold px-6 py-3 rounded-xl border-2 border-white text-xl">
+            🔊 Ouvir Resultado
+          </button>
+          <a id="result-link" href="#livros-recomendados" class="btn-accessible bg-white text-black font-bold px-6 py-3 rounded-xl border-2 border-yellow-400 text-xl inline-block text-center">
+            📍 Ir para a sinopse deste livro
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ ACESSÍVEL -->
+  <footer class="bg-[var(--bg-secondary)] border-t-4 border-[var(--border-color)] p-6 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+      <div>
+        <p class="text-xl font-bold text-white">Livros do Brasil Acessível</p>
+        <p class="text-lg text-[var(--accent-cyan)]">Desenvolvido com foco em acessibilidade visual e inclusão.</p>
+      </div>
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="btn-accessible bg-[var(--bg-card)] border-2 border-[var(--border-color)] px-6 py-3 rounded-xl text-lg font-bold">
+        ⬆️ Voltar ao Topo
+      </button>
+    </div>
+  </footer>
+</script>
+</body>
+</html>
+ 
